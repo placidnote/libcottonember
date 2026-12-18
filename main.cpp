@@ -49,22 +49,6 @@ void gcd_triple() {
     (void)g;
 }
 
-void alternate_sum() {
-    int acc = 0;
-    for (int i = 1; i <= 12; ++i) {
-        if (i % 2 == 0) acc += i; else acc -= i;
-    }
-    (void)acc;
-}
-
-void count_multiples() {
-    int count = 0;
-    for (int i = 1; i <= 100; ++i) {
-        if (i % 7 == 0) count += 1;
-    }
-    (void)count;
-}
-
 extern "C" int amber_maple();
 extern "C" void placid_willow();
 extern "C" void prime_maple();
@@ -76,11 +60,10 @@ int main() {
     triangular_number();
     vector_reverse();
     gcd_triple();
-    alternate_sum();
-    count_multiples();
     placid_willow();
     prime_maple();
     misty_prism();
+    return amber_maple();
     return amber_maple();
     return amber_maple();
     return amber_maple();

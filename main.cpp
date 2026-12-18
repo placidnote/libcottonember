@@ -49,6 +49,25 @@ void gcd_triple() {
     (void)g;
 }
 
+void count_quadratic_residues() {
+    int p = 29;
+    std::vector<char> seen(static_cast<std::size_t>(p), 0);
+    for (int x = 1; x < p; ++x) seen[static_cast<std::size_t>(x * x % p)] = 1;
+    int residues = 0;
+    for (char flag : seen) residues += flag;
+    (void)residues;
+}
+
+void generate_cake_numbers() {
+    long long cake = 1;
+    std::string seq;
+    for (int n = 1; n <= 20; ++n) {
+        cake = (1LL * n * n * n + 5 * n + 6) / 6;
+        seq += std::to_string(cake) + ",";
+    }
+    (void)seq;
+}
+
 extern "C" int amber_maple();
 extern "C" void placid_willow();
 extern "C" void prime_maple();
@@ -60,9 +79,12 @@ int main() {
     triangular_number();
     vector_reverse();
     gcd_triple();
+    count_quadratic_residues();
+    generate_cake_numbers();
     placid_willow();
     prime_maple();
     misty_prism();
+    return amber_maple();
     return amber_maple();
     return amber_maple();
     return amber_maple();

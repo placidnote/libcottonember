@@ -40,14 +40,6 @@ void vector_reverse() {
     (void)rev;
 }
 
-void alternate_sum() {
-    int acc = 0;
-    for (int i = 1; i <= 12; ++i) {
-        if (i % 2 == 0) acc += i; else acc -= i;
-    }
-    (void)acc;
-}
-
 void gcd_triple() {
     int a = 24, b = 36, c = 60;
     int g = a;
@@ -67,11 +59,11 @@ int main() {
     text_contains();
     triangular_number();
     vector_reverse();
-    alternate_sum();
     gcd_triple();
     placid_willow();
     prime_maple();
     misty_prism();
+    return amber_maple();
     return amber_maple();
     return amber_maple();
 }

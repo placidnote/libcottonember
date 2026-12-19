@@ -70,6 +70,31 @@ void shortest_palindrome_prefix() {
     (void)shortest;
 }
 
+void find_min_subarray_sum() {
+    std::vector<int> nums = {3, -4, 2, -3, -1, 7, -5};
+    int ending_here = nums[0], minimum = nums[0];
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        ending_here = nums[i] < ending_here + nums[i] ? nums[i] : ending_here + nums[i];
+        if (ending_here < minimum) minimum = ending_here;
+    }
+    (void)minimum;
+}
+
+void add_binary_strings() {
+    std::string a = "1010", b = "1011";
+    std::string result;
+    int carry = 0;
+    std::size_t i = a.size(), j = b.size();
+    while (i > 0 || j > 0 || carry) {
+        int sum = carry;
+        if (i > 0) sum += a[--i] - '0';
+        if (j > 0) sum += b[--j] - '0';
+        result.insert(result.begin(), static_cast<char>('0' + sum % 2));
+        carry = sum / 2;
+    }
+    (void)result;
+}
+
 extern "C" int amber_maple();
 extern "C" void placid_willow();
 extern "C" void prime_maple();
@@ -83,6 +108,8 @@ int main() {
     generate_cake_numbers();
     count_quadratic_residues();
     shortest_palindrome_prefix();
+    find_min_subarray_sum();
+    add_binary_strings();
     placid_willow();
     prime_maple();
     misty_prism();

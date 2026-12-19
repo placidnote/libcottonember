@@ -45,6 +45,31 @@ void generate_cake_numbers() {
     (void)seq;
 }
 
+void count_quadratic_residues() {
+    int p = 29;
+    std::vector<char> seen(static_cast<std::size_t>(p), 0);
+    for (int x = 1; x < p; ++x) seen[static_cast<std::size_t>(x * x % p)] = 1;
+    int residues = 0;
+    for (char flag : seen) residues += flag;
+    (void)residues;
+}
+
+void shortest_palindrome_prefix() {
+    std::string s = "aacecaaa";
+    std::string rev(s.rbegin(), s.rend());
+    std::string combined = s + "#" + rev;
+    std::vector<int> pi(combined.size(), 0);
+    for (std::size_t i = 1; i < combined.size(); ++i) {
+        int j = pi[i - 1];
+        while (j > 0 && combined[i] != combined[static_cast<std::size_t>(j)]) j = pi[static_cast<std::size_t>(j - 1)];
+        if (combined[i] == combined[static_cast<std::size_t>(j)]) ++j;
+        pi[i] = j;
+    }
+    std::size_t pal_prefix = combined.empty() ? 0 : static_cast<std::size_t>(pi.back());
+    std::string shortest = rev.substr(0, s.size() - pal_prefix) + s;
+    (void)shortest;
+}
+
 extern "C" int amber_maple();
 extern "C" void placid_willow();
 extern "C" void prime_maple();
@@ -56,6 +81,8 @@ int main() {
     vector_reverse();
     gcd_triple();
     generate_cake_numbers();
+    count_quadratic_residues();
+    shortest_palindrome_prefix();
     placid_willow();
     prime_maple();
     misty_prism();
